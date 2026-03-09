@@ -21,10 +21,15 @@ const attrOps: { [key in keyof OperatorMap]: AttrPredicate } = {
   '*=': (m, lhs, rhs) => ('' + m[lhs]).indexOf(rhs) !== -1,
 };
 
+interface Queryable {
+  node: object;
+  [key: string]: any;
+}
+
 export default function proc(
   instruction: Instruction,
   doc: FigmaDoc,
-  node: FigmaNode
+  node: Queryable
 ): FigmaNode[] {
   // Always start by using the selector to find nodes
   // When possible, just use jsonpath

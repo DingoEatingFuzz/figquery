@@ -1,7 +1,7 @@
 import { JSONPath as jp } from 'jsonpath-plus';
 import type { FigmaApiNode, FigmaApiMap } from './figma-api';
 import type FigmaDoc from './figma-doc';
-import fq from './figquery';
+import { fq } from './index';
 
 export default class FigmaNode {
   doc: FigmaDoc;

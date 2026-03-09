@@ -7,6 +7,7 @@
  * to users of FigQuery, which itself is well typed.
  */
 export type FigmaApiDoc = {
+  document: object;
   [key: string]: unknown;
 };
 
