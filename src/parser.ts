@@ -8,9 +8,9 @@ import type {
   OperatorToken,
 } from './lexer';
 
-interface Instruction {
+export interface Instruction {
   sigil: Sigil;
-  val?: string;
+  val: string;
   attribute?: {
     sigil: ASigil;
     lhs: string;

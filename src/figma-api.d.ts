@@ -25,6 +25,8 @@ export type FigmaImgMap = {
 };
 
 export type FigmaApiNode = {
+  name?: string;
+  componentId?: string;
   children: FigmaApiNode[];
   visible: boolean;
   componentProperties: {
@@ -37,6 +39,7 @@ export type FigmaApiNode = {
     characters: string;
   };
   fills: FigmaApiFill[];
+  [key: string]: unknown;
 };
 
 export type FigmaApiFill = {

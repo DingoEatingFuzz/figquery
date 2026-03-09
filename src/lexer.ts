@@ -15,9 +15,20 @@ export const patterns = {
 
 export type TokenType = keyof typeof patterns;
 
-export type Sigil = ['>', '#', '%', '*', '&'];
-export type ASigil = ['@'];
-export type Operator = ['~', '|', '^', '$', '*'];
+export type Sigil = '>' | '#' | '%' | '*' | '&';
+export type ASigil = '@';
+
+// This is only used to have an index map type.
+// Would be nice to find a better way to express this
+export type OperatorMap = {
+  '=': unknown;
+  '~=': unknown;
+  '|=': unknown;
+  '^=': unknown;
+  '$=': unknown;
+  '*=': unknown;
+};
+export type Operator = keyof OperatorMap;
 
 export interface Token {
   type: TokenType;

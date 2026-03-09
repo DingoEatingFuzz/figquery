@@ -1,0 +1,84 @@
+import { JSONPath as jp } from 'jsonpath-plus';
+import type FigmaDoc from './figma-doc';
+import type { Instruction } from './parser';
+import type { FigmaApiNode } from './figma-api';
+import type { OperatorMap } from './lexer';
+import FigmaNode from './figma-node';
+
+// = exact match
+// ~= exact word match
+// |= matches up to first hyphen or end of value
+// ^= starts with value
+// $= ends with value
+// *= contains value
+type AttrPredicate = (m: FigmaApiNode, lhs: string, rhs: string) => boolean;
+const attrOps: { [key in keyof OperatorMap]: AttrPredicate } = {
+  '=': (m, lhs, rhs) => '' + m[lhs] === rhs,
+  '~=': (m, lhs, rhs) => ('' + m[lhs]).split(' ').includes(rhs),
+  '|=': (m, lhs, rhs) => ('' + m[lhs]).split('-')[0] === rhs,
+  '^=': (m, lhs, rhs) => ('' + m[lhs]).startsWith(rhs),
+  '$=': (m, lhs, rhs) => ('' + m[lhs]).endsWith(rhs),
+  '*=': (m, lhs, rhs) => ('' + m[lhs]).indexOf(rhs) !== -1,
+};
+
+export default function proc(
+  instruction: Instruction,
+  doc: FigmaDoc,
+  node: FigmaNode
+): FigmaNode[] {
+  // Always start by using the selector to find nodes
+  // When possible, just use jsonpath
+  let matches = [];
+
+  const type = {
+    '>': 'CANVAS',
+    '#': 'FRAME',
+    '%': 'GROUP',
+    '&': null, // Component or ComponentSet
+    '*': null, // Component instance
+  }[instruction.sigil];
+
+  if (type) {
+    const matchingType = jp({ path: `$..children[?(@.type=="${type}")]`, json: node.node });
+    matches.push(...matchingType.filter((match: FigmaApiNode) => match.name === instruction.val));
+  }
+
+  if (instruction.sigil === '*') {
+    // Component instances
+
+    // First get the component id(s) for instruction.
+    const ids = doc.componentsRl[instruction.val]
+      ? [doc.componentsRl[instruction.val]]
+      : doc.componentsFromSetRl[instruction.val];
+
+    // Then get Instances with a matching componentId
+    const matchingType = jp({ path: `$..children[?(@.type=="INSTANCE")]`, json: node.node });
+    matches.push(
+      ...matchingType.filter((match: FigmaApiNode) => (ids ?? []).includes(match.componentId))
+    );
+  }
+
+  if (instruction.sigil === '&') {
+    // Component or ComponentSet
+    const matchingComponents = [
+      ...jp({ path: `$..children[?(@.type=="COMPONENT")]`, json: node.node }),
+      ...jp({ path: `$..children[?(@.type=="COMPONENT_SET")]`, json: node.node }),
+    ];
+    matches.push(...matchingComponents.filter((match) => match.name === instruction.val));
+  }
+
+  // Then filter that set using the attribute selector
+
+  if (instruction.attribute) {
+    const { lhs, op, rhs } = instruction.attribute;
+    // First filter to objects with the attribute
+    matches = matches.filter((m) => m[lhs] != null);
+
+    // Then filter by the operation, if there is one
+    if (op) {
+      matches = matches.filter((m) => attrOps[op](m, lhs, rhs));
+    }
+  }
+
+  return matches.map((m) => new FigmaNode(doc, m));
+}
