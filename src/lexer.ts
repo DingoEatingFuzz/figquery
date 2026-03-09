@@ -1,4 +1,4 @@
-const patterns = {
+export const patterns = {
   sigil: /^[>#%*&]/,
   aSigil: /^[@]/,
   strStart: '(',
@@ -13,11 +13,30 @@ const patterns = {
   sep: ' ',
 };
 
-type TokenType = keyof typeof patterns;
+export type TokenType = keyof typeof patterns;
 
-interface Token {
+export type Sigil = ['>', '#', '%', '*', '&'];
+export type ASigil = ['@'];
+export type Operator = ['~', '|', '^', '$', '*'];
+
+export interface Token {
   type: TokenType;
   token?: string;
+}
+
+export interface SigilToken {
+  type: TokenType;
+  token?: Sigil;
+}
+
+export interface ASigilToken {
+  type: TokenType;
+  token?: ASigil;
+}
+
+export interface OperatorToken {
+  type: TokenType;
+  token?: Operator;
 }
 
 // Given a selector string, return tokens with values and types
