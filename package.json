@@ -7,5 +7,9 @@
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "@types/jsonpath-plus": "^5.0.5",
+    "jsonpath-plus": "^10.4.0"
   }
 }
