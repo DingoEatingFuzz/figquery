@@ -1,6 +1,20 @@
 {
   "name": "figquery",
-  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "dist/index.js",
+  "author": "Michael Lange",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun build --target=node ./src/index.ts --outfile=dist/index.js && bun run build:declaration",
+    "build:declaration": "tsc --emitDeclarationOnly --project tsconfig.types.json",
+    "prepare": "bun run build",
+    "test": "bun test"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts"
+  ],
   "devDependencies": {
     "@types/bun": "latest",
     "prettier": "3.8.1"

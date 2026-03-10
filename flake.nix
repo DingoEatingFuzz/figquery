@@ -16,6 +16,7 @@
         default = pkgs.mkShell {
           packages = [
             pkgs.bun
+            pkgs.typescript
           ];
         };
       };
