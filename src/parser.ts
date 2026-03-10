@@ -33,7 +33,7 @@ interface InstructionBuilder {
 }
 
 // Given a list of tokens, return a set of instructions
-export function parse(tokens: Token[]): Instruction[] {
+export default function parse(tokens: Token[]): Instruction[] {
   const instructions: Instruction[] = [];
   let instruction: InstructionBuilder = {};
   let inAttribute = false;

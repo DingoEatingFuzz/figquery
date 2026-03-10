@@ -1,7 +1,7 @@
 import FigmaDoc from './figma-doc';
 import FigmaNode from './figma-node';
 import lex from './lexer';
-import { parse, type Instruction } from './parser';
+import parse, { type Instruction } from './parser';
 import interpret from './interpreter';
 import type { FigmaApiDoc, FigmaApiImgs } from './figma-api';
 
