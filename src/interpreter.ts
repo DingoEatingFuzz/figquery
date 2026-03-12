@@ -26,7 +26,7 @@ interface Queryable {
   [key: string]: any;
 }
 
-export default function proc(
+export default function interpret(
   instruction: Instruction,
   doc: FigmaDoc,
   node: Queryable
@@ -41,6 +41,7 @@ export default function proc(
     '%': 'GROUP',
     '&': null, // Component or ComponentSet
     '*': null, // Component instance
+    $: null, // Generic type
   }[instruction.sigil];
 
   if (type) {
@@ -72,10 +73,21 @@ export default function proc(
     matches.push(...matchingComponents.filter((match) => match.name === instruction.val));
   }
 
+  if (instruction.sigil === '$') {
+    // Generic type
+    const matchingType = jp({
+      path: `$..children[?(@.type=="${instruction.val}")]`,
+      json: node.node,
+    });
+
+    matches.push(...matchingType);
+  }
+
   // Then filter that set using the attribute selector
 
   if (instruction.attribute) {
     const { lhs, op, rhs } = instruction.attribute;
+    console.log('Attr interpret:', lhs, op, rhs);
     // First filter to objects with the attribute
     matches = matches.filter((m) => m[lhs] != null);
 

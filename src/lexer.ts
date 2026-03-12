@@ -1,5 +1,5 @@
 export const patterns = {
-  sigil: /^[>#%*&]/,
+  sigil: /^[>#%*&$]/,
   aSigil: /^[@]/,
   strStart: '(',
   strEnd: ')',
@@ -15,7 +15,7 @@ export const patterns = {
 
 export type TokenType = keyof typeof patterns;
 
-export type Sigil = '>' | '#' | '%' | '*' | '&';
+export type Sigil = '>' | '#' | '%' | '*' | '&' | '$';
 export type ASigil = '@';
 
 // This is only used to have an index map type.

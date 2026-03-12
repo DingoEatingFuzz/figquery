@@ -86,6 +86,28 @@ const instructionCases = {
       },
     ],
   },
+  '$LINE[strokeWeight="1"]': {
+    in: [
+      { token: '$', type: 'sigil' },
+      { token: 'LINE', type: 'str' },
+      { type: 'attrStart' },
+      { token: 'strokeWeight', type: 'str' },
+      { token: '=', type: 'attrOp' },
+      { token: '1', type: 'attrVal' },
+      { type: 'attrEnd' },
+    ],
+    out: [
+      {
+        sigil: '$',
+        val: 'LINE',
+        attribute: {
+          lhs: 'strokeWeight',
+          op: '=',
+          rhs: '1',
+        },
+      },
+    ],
+  },
 };
 
 for (let [s, instructions] of Object.entries(instructionCases)) {

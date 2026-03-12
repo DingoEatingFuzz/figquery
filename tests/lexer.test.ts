@@ -73,6 +73,15 @@ const tokenCases = {
     { token: 'foo bar', type: 'attrVal' },
     { type: 'attrEnd' },
   ],
+  '$LINE[strokeWeight="1"]': [
+    { token: '$', type: 'sigil' },
+    { token: 'LINE', type: 'str' },
+    { type: 'attrStart' },
+    { token: 'strokeWeight', type: 'str' },
+    { token: '=', type: 'attrOp' },
+    { token: '1', type: 'attrVal' },
+    { type: 'attrEnd' },
+  ],
 };
 
 for (let [s, err] of Object.entries(errCases)) {

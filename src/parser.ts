@@ -12,7 +12,7 @@ export interface Instruction {
   sigil: Sigil;
   val: string;
   attribute?: {
-    sigil: ASigil;
+    sigil?: ASigil;
     lhs: string;
     op: Operator;
     rhs: string;
