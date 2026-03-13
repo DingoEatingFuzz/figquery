@@ -9,7 +9,8 @@
     "build": "bun build --target=node ./src/index.ts --outfile=dist/index.js && bun run build:declaration",
     "build:declaration": "tsc --emitDeclarationOnly --project tsconfig.types.json",
     "prepare": "bun run build",
-    "test": "bun test"
+    "test": "bun test",
+    "test:fetch": "bun ./fetch-api-mocks.ts"
   },
   "files": [
     "dist/*.js",
