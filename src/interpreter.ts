@@ -80,11 +80,12 @@ export default function interpret(
       json: node.node,
     });
 
-    matches.push(...matchingType);
+    // Only include visible objects in the figma file
+    // Note: when objects are visible, they may not have the visible property at all
+    matches.push(...matchingType.filter((match: FigmaApiNode) => match.visible !== false));
   }
 
   // Then filter that set using the attribute selector
-
   if (instruction.attribute) {
     const { lhs, op, rhs } = instruction.attribute;
     // First filter to objects with the attribute
