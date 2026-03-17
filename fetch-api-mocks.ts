@@ -9,7 +9,8 @@ const headers = {
 try {
   console.log('Fetching file...');
   let file = await fetch(`https://api.figma.com/v1/files/${FILE_KEY}`, { headers });
-  Bun.write('./tests/mocks/file.json', file);
+  let json = await file.json();
+  Bun.write('./tests/mocks/file.json', JSON.stringify(json, null, 2));
   console.info('Done!');
 } catch (err) {
   console.error('Could not fetch Figma file', err);
@@ -18,7 +19,8 @@ try {
 try {
   console.log('Fetching image fills...');
   let imageFills = await fetch(`https://api.figma.com/v1/files/${FILE_KEY}/images`, { headers });
-  Bun.write('./tests/mocks/image-fills.json', imageFills);
+  let json = await imageFills.json();
+  Bun.write('./tests/mocks/image-fills.json', JSON.stringify(json, null, 2));
   console.info('Done!');
 } catch (err) {
   console.error('Could not fetch Figma file', err);
