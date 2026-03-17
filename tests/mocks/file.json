@@ -4278,7 +4278,7 @@
           },
           {
             "id": "5:34",
-            "name": "Group 1",
+            "name": "Attribution",
             "type": "GROUP",
             "scrollBehavior": "SCROLLS",
             "children": [
@@ -4493,8 +4493,8 @@
   "schemaVersion": 0,
   "styles": {},
   "name": "FigQuerySpec",
-  "lastModified": "2026-03-17T16:22:12Z",
-  "thumbnailUrl": "https://s3-alpha.figma.com/thumbnails/89034825-b87b-4f8f-8b9b-f6c2d09f4675?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQ4GOSFWC3LO4T7JF%2F20260315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260315T120000Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=f9b4d7608fad518e41565da56634a1a8fb8b3f5ef4837e95823ebd3364647d90",
+  "lastModified": "2026-03-17T16:43:24Z",
+  "thumbnailUrl": "https://s3-alpha.figma.com/thumbnails/ac407c61-dff4-48e0-ba64-0e0367157941?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQ4GOSFWC3LO4T7JF%2F20260315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260315T120000Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=cb31c9547847d0834294440b57d1b818ad12c70f0e53502a6c505afcd7c503e5",
   "version": "2331959799676586531",
   "role": "owner",
   "editorType": "figma",
