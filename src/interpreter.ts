@@ -87,7 +87,6 @@ export default function interpret(
 
   if (instruction.attribute) {
     const { lhs, op, rhs } = instruction.attribute;
-    console.log('Attr interpret:', lhs, op, rhs);
     // First filter to objects with the attribute
     matches = matches.filter((m) => m[lhs] != null);
 
