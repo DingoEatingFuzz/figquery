@@ -3463,6 +3463,885 @@
             "complexStrokeProperties": {
               "strokeType": "BASIC"
             }
+          },
+          {
+            "id": "27:52",
+            "name": "Excessive Wells",
+            "type": "FRAME",
+            "scrollBehavior": "SCROLLS",
+            "children": [
+              {
+                "id": "27:54",
+                "name": "Excessive Well",
+                "type": "COMPONENT_SET",
+                "scrollBehavior": "SCROLLS",
+                "componentPropertyDefinitions": {
+                  "Color": {
+                    "type": "VARIANT",
+                    "defaultValue": "Critical",
+                    "variantOptions": [
+                      "Critical",
+                      "Success",
+                      "Warning",
+                      "Info"
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "27:53",
+                    "name": "Color=Critical",
+                    "type": "COMPONENT",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "27:51",
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "GRADIENT_RADIAL",
+                            "gradientHandlePositions": [
+                              {
+                                "x": 0.30113638693239253,
+                                "y": 0.295774647011797
+                              },
+                              {
+                                "x": 0.6477273348561551,
+                                "y": 1.0704225219697265
+                              },
+                              {
+                                "x": -0.473511488025537,
+                                "y": 0.8282087329943584
+                              }
+                            ],
+                            "gradientStops": [
+                              {
+                                "color": {
+                                  "r": 0.9583332538604736,
+                                  "g": 0.5283117294311523,
+                                  "b": 0.5283117294311523,
+                                  "a": 1
+                                },
+                                "position": 0
+                              },
+                              {
+                                "color": {
+                                  "r": 1,
+                                  "g": 0.7243587970733643,
+                                  "b": 0.7243587970733643,
+                                  "a": 1
+                                },
+                                "position": 1
+                              }
+                            ]
+                          }
+                        ],
+                        "strokes": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.6698716878890991,
+                              "g": 0.09661611169576645,
+                              "b": 0.09661611169576645,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokeWeight": 1,
+                        "strokeAlign": "OUTSIDE",
+                        "cornerRadius": 31,
+                        "cornerSmoothing": 0,
+                        "absoluteBoundingBox": {
+                          "x": -443,
+                          "y": -693,
+                          "width": 176,
+                          "height": 142
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -447.5,
+                          "y": -694,
+                          "width": 185,
+                          "height": 151.5
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [
+                          {
+                            "type": "DROP_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 0,
+                              "g": 0,
+                              "b": 0,
+                              "a": 0.25
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "radius": 5.5,
+                            "spread": -2,
+                            "showShadowBehindNode": false
+                          },
+                          {
+                            "type": "INNER_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 0.5
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "radius": 0,
+                            "spread": 2
+                          }
+                        ],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -443,
+                      "y": -693,
+                      "width": 176,
+                      "height": 142
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -447.5,
+                      "y": -694,
+                      "width": 185,
+                      "height": 151.5
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  },
+                  {
+                    "id": "27:55",
+                    "name": "Color=Success",
+                    "type": "COMPONENT",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "27:56",
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "GRADIENT_RADIAL",
+                            "gradientHandlePositions": [
+                              {
+                                "x": 0.30113638693239253,
+                                "y": 0.295774647011797
+                              },
+                              {
+                                "x": 0.6477273348561551,
+                                "y": 1.0704225219697265
+                              },
+                              {
+                                "x": -0.473511488025537,
+                                "y": 0.8282087329943584
+                              }
+                            ],
+                            "gradientStops": [
+                              {
+                                "color": {
+                                  "r": 0.6831198930740356,
+                                  "g": 0.879807710647583,
+                                  "b": 0.49912166595458984,
+                                  "a": 1
+                                },
+                                "position": 0
+                              },
+                              {
+                                "color": {
+                                  "r": 0.7978631258010864,
+                                  "g": 1,
+                                  "b": 0.7243587970733643,
+                                  "a": 1
+                                },
+                                "position": 1
+                              }
+                            ]
+                          }
+                        ],
+                        "strokes": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.2081533670425415,
+                              "g": 0.6009612679481506,
+                              "b": 0.08860314637422562,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokeWeight": 1,
+                        "strokeAlign": "OUTSIDE",
+                        "cornerRadius": 31,
+                        "cornerSmoothing": 0,
+                        "absoluteBoundingBox": {
+                          "x": -443,
+                          "y": -531,
+                          "width": 176,
+                          "height": 142
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -447.5,
+                          "y": -532,
+                          "width": 185,
+                          "height": 151.5
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [
+                          {
+                            "type": "DROP_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 0,
+                              "g": 0,
+                              "b": 0,
+                              "a": 0.25
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "radius": 5.5,
+                            "spread": -2,
+                            "showShadowBehindNode": false
+                          },
+                          {
+                            "type": "INNER_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 0.5
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "radius": 0,
+                            "spread": 2
+                          }
+                        ],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -443,
+                      "y": -531,
+                      "width": 176,
+                      "height": 142
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -447.5,
+                      "y": -532,
+                      "width": 185,
+                      "height": 151.5
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  },
+                  {
+                    "id": "27:57",
+                    "name": "Color=Warning",
+                    "type": "COMPONENT",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "27:58",
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "GRADIENT_RADIAL",
+                            "gradientHandlePositions": [
+                              {
+                                "x": 0.30113638693239253,
+                                "y": 0.295774647011797
+                              },
+                              {
+                                "x": 0.6477273348561551,
+                                "y": 1.0704225219697265
+                              },
+                              {
+                                "x": -0.473511488025537,
+                                "y": 0.8282087329943584
+                              }
+                            ],
+                            "gradientStops": [
+                              {
+                                "color": {
+                                  "r": 0.9887818694114685,
+                                  "g": 0.7610239386558533,
+                                  "b": 0.3676239252090454,
+                                  "a": 1
+                                },
+                                "position": 0
+                              },
+                              {
+                                "color": {
+                                  "r": 1,
+                                  "g": 0.9008546471595764,
+                                  "b": 0.6282049417495728,
+                                  "a": 1
+                                },
+                                "position": 1
+                              }
+                            ]
+                          }
+                        ],
+                        "strokes": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.754807710647583,
+                              "g": 0.4644162654876709,
+                              "b": 0.08467364311218262,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokeWeight": 1,
+                        "strokeAlign": "OUTSIDE",
+                        "cornerRadius": 31,
+                        "cornerSmoothing": 0,
+                        "absoluteBoundingBox": {
+                          "x": -245,
+                          "y": -693,
+                          "width": 176,
+                          "height": 142
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -249.5,
+                          "y": -694,
+                          "width": 185,
+                          "height": 151.5
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [
+                          {
+                            "type": "DROP_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 0,
+                              "g": 0,
+                              "b": 0,
+                              "a": 0.25
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "radius": 5.5,
+                            "spread": -2,
+                            "showShadowBehindNode": false
+                          },
+                          {
+                            "type": "INNER_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 0.5
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "radius": 0,
+                            "spread": 2
+                          }
+                        ],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -245,
+                      "y": -693,
+                      "width": 176,
+                      "height": 142
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -249.5,
+                      "y": -694,
+                      "width": 185,
+                      "height": 151.5
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  },
+                  {
+                    "id": "27:59",
+                    "name": "Color=Info",
+                    "type": "COMPONENT",
+                    "scrollBehavior": "SCROLLS",
+                    "children": [
+                      {
+                        "id": "27:60",
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE",
+                        "scrollBehavior": "SCROLLS",
+                        "blendMode": "PASS_THROUGH",
+                        "fills": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "GRADIENT_RADIAL",
+                            "gradientHandlePositions": [
+                              {
+                                "x": 0.30113638693239253,
+                                "y": 0.295774647011797
+                              },
+                              {
+                                "x": 0.6477273348561551,
+                                "y": 1.0704225219697265
+                              },
+                              {
+                                "x": -0.473511488025537,
+                                "y": 0.8282087329943584
+                              }
+                            ],
+                            "gradientStops": [
+                              {
+                                "color": {
+                                  "r": 0.45753198862075806,
+                                  "g": 0.7701788544654846,
+                                  "b": 0.9150639772415161,
+                                  "a": 1
+                                },
+                                "position": 0
+                              },
+                              {
+                                "color": {
+                                  "r": 0.7243587970733643,
+                                  "g": 0.8208332061767578,
+                                  "b": 1,
+                                  "a": 1
+                                },
+                                "position": 1
+                              }
+                            ]
+                          }
+                        ],
+                        "strokes": [
+                          {
+                            "blendMode": "NORMAL",
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.384063184261322,
+                              "g": 0.37625831365585327,
+                              "b": 0.8445513844490051,
+                              "a": 1
+                            }
+                          }
+                        ],
+                        "strokeWeight": 1,
+                        "strokeAlign": "OUTSIDE",
+                        "cornerRadius": 31,
+                        "cornerSmoothing": 0,
+                        "absoluteBoundingBox": {
+                          "x": -245,
+                          "y": -531,
+                          "width": 176,
+                          "height": 142
+                        },
+                        "absoluteRenderBounds": {
+                          "x": -249.5,
+                          "y": -532,
+                          "width": 185,
+                          "height": 151.5
+                        },
+                        "constraints": {
+                          "vertical": "SCALE",
+                          "horizontal": "SCALE"
+                        },
+                        "effects": [
+                          {
+                            "type": "DROP_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 0,
+                              "g": 0,
+                              "b": 0,
+                              "a": 0.25
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "radius": 5.5,
+                            "spread": -2,
+                            "showShadowBehindNode": false
+                          },
+                          {
+                            "type": "INNER_SHADOW",
+                            "visible": true,
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1,
+                              "a": 0.5
+                            },
+                            "blendMode": "NORMAL",
+                            "offset": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "radius": 0,
+                            "spread": 2
+                          }
+                        ],
+                        "interactions": [],
+                        "complexStrokeProperties": {
+                          "strokeType": "BASIC"
+                        }
+                      }
+                    ],
+                    "blendMode": "PASS_THROUGH",
+                    "clipsContent": false,
+                    "background": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "fills": [
+                      {
+                        "blendMode": "NORMAL",
+                        "visible": false,
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1,
+                          "g": 1,
+                          "b": 1,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "backgroundColor": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "absoluteBoundingBox": {
+                      "x": -245,
+                      "y": -531,
+                      "width": 176,
+                      "height": 142
+                    },
+                    "absoluteRenderBounds": {
+                      "x": -249.5,
+                      "y": -532,
+                      "width": 185,
+                      "height": 151.5
+                    },
+                    "constraints": {
+                      "vertical": "TOP",
+                      "horizontal": "LEFT"
+                    },
+                    "effects": [],
+                    "interactions": [],
+                    "complexStrokeProperties": {
+                      "strokeType": "BASIC"
+                    }
+                  }
+                ],
+                "blendMode": "PASS_THROUGH",
+                "clipsContent": true,
+                "background": [],
+                "fills": [],
+                "strokes": [
+                  {
+                    "blendMode": "NORMAL",
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.5411764979362488,
+                      "g": 0.21960784494876862,
+                      "b": 0.9607843160629272,
+                      "a": 1
+                    }
+                  }
+                ],
+                "cornerRadius": 5,
+                "cornerSmoothing": 0,
+                "strokeWeight": 1,
+                "strokeAlign": "INSIDE",
+                "backgroundColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0
+                },
+                "strokeDashes": [
+                  10,
+                  5
+                ],
+                "absoluteBoundingBox": {
+                  "x": -463,
+                  "y": -713,
+                  "width": 414,
+                  "height": 338
+                },
+                "absoluteRenderBounds": {
+                  "x": -463,
+                  "y": -713,
+                  "width": 414,
+                  "height": 338
+                },
+                "constraints": {
+                  "vertical": "TOP",
+                  "horizontal": "LEFT"
+                },
+                "effects": [],
+                "interactions": [],
+                "complexStrokeProperties": {
+                  "strokeType": "BASIC"
+                }
+              }
+            ],
+            "blendMode": "PASS_THROUGH",
+            "clipsContent": true,
+            "background": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 0.9759615659713745,
+                  "g": 0.9759615659713745,
+                  "b": 0.9759615659713745,
+                  "a": 1
+                }
+              }
+            ],
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 0.9759615659713745,
+                  "g": 0.9759615659713745,
+                  "b": 0.9759615659713745,
+                  "a": 1
+                }
+              }
+            ],
+            "strokes": [],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "backgroundColor": {
+              "r": 0.9759615659713745,
+              "g": 0.9759615659713745,
+              "b": 0.9759615659713745,
+              "a": 1
+            },
+            "absoluteBoundingBox": {
+              "x": -471,
+              "y": -724,
+              "width": 440,
+              "height": 361
+            },
+            "absoluteRenderBounds": {
+              "x": -471,
+              "y": -724,
+              "width": 440,
+              "height": 361
+            },
+            "constraints": {
+              "vertical": "TOP",
+              "horizontal": "LEFT"
+            },
+            "effects": [],
+            "interactions": [],
+            "complexStrokeProperties": {
+              "strokeType": "BASIC"
+            }
           }
         ],
         "backgroundColor": {
@@ -4487,15 +5366,54 @@
       "description": "",
       "remote": false,
       "documentationLinks": []
+    },
+    "27:53": {
+      "key": "b469312ddede149a709970a78dc056a96bed40cb",
+      "name": "Color=Critical",
+      "description": "",
+      "remote": false,
+      "componentSetId": "27:54",
+      "documentationLinks": []
+    },
+    "27:55": {
+      "key": "e8b7c3ccb69b1be03997f699768d4f1a18b1eca9",
+      "name": "Color=Success",
+      "description": "",
+      "remote": false,
+      "componentSetId": "27:54",
+      "documentationLinks": []
+    },
+    "27:57": {
+      "key": "ca21e2d20188f86b647c26fa9f39bf8be497d3b8",
+      "name": "Color=Warning",
+      "description": "",
+      "remote": false,
+      "componentSetId": "27:54",
+      "documentationLinks": []
+    },
+    "27:59": {
+      "key": "cf4f888ea7160b517a47c5154cfcab6ffc9a7466",
+      "name": "Color=Info",
+      "description": "",
+      "remote": false,
+      "componentSetId": "27:54",
+      "documentationLinks": []
     }
   },
-  "componentSets": {},
+  "componentSets": {
+    "27:54": {
+      "key": "1d15e546477bd698f1b52e7cb68ca31b5d8a1d89",
+      "name": "Excessive Well",
+      "description": "",
+      "documentationLinks": []
+    }
+  },
   "schemaVersion": 0,
   "styles": {},
   "name": "FigQuerySpec",
-  "lastModified": "2026-03-17T16:43:24Z",
-  "thumbnailUrl": "https://s3-alpha.figma.com/thumbnails/ac407c61-dff4-48e0-ba64-0e0367157941?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQ4GOSFWC3LO4T7JF%2F20260315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260315T120000Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=cb31c9547847d0834294440b57d1b818ad12c70f0e53502a6c505afcd7c503e5",
-  "version": "2331959799676586531",
+  "lastModified": "2026-03-18T22:39:55Z",
+  "thumbnailUrl": "https://s3-alpha.figma.com/thumbnails/f011107d-d5a1-4b41-865d-0106fe96abc6?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQ4GOSFWC3LO4T7JF%2F20260315%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260315T120000Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=01aea945e34340d28eea88729fbb237545e7b12fed035c8dfc5f9fd2750d9a1c",
+  "version": "2332420924510974235",
   "role": "owner",
   "editorType": "figma",
   "linkAccess": "view"
