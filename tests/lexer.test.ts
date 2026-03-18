@@ -82,6 +82,25 @@ const tokenCases = {
     { token: '1', type: 'attrVal' },
     { type: 'attrEnd' },
   ],
+  '$LINE[(multi word)="1"]': [
+    { token: '$', type: 'sigil' },
+    { token: 'LINE', type: 'str' },
+    { type: 'attrStart' },
+    { token: 'multi word', type: 'str' },
+    { token: '=', type: 'attrOp' },
+    { token: '1', type: 'attrVal' },
+    { type: 'attrEnd' },
+  ],
+  '*Component[@(name)="Hello"]': [
+    { token: '*', type: 'sigil' },
+    { token: 'Component', type: 'str' },
+    { type: 'attrStart' },
+    { token: '@', type: 'aSigil' },
+    { token: 'name', type: 'str' },
+    { token: '=', type: 'attrOp' },
+    { token: 'Hello', type: 'attrVal' },
+    { type: 'attrEnd' },
+  ],
 };
 
 for (let [s, err] of Object.entries(errCases)) {

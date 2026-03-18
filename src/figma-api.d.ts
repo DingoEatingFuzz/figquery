@@ -36,6 +36,12 @@ export type FigmaApiNode = {
       value: unknown;
     };
   };
+  componentPropertyDefinitions: {
+    [key: string]: {
+      type: string;
+      defaultValue: unknown;
+    };
+  };
   componentPropertyReferences: {
     characters: string;
   };

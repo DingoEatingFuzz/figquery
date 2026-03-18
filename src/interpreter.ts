@@ -11,14 +11,14 @@ import FigmaNode from './figma-node';
 // ^= starts with value
 // $= ends with value
 // *= contains value
-type AttrPredicate = (m: FigmaApiNode, lhs: string, rhs: string) => boolean;
+type AttrPredicate = (lhs: string, rhs: string) => boolean;
 const attrOps: { [key in keyof OperatorMap]: AttrPredicate } = {
-  '=': (m, lhs, rhs) => '' + m[lhs] === rhs,
-  '~=': (m, lhs, rhs) => ('' + m[lhs]).split(' ').includes(rhs),
-  '|=': (m, lhs, rhs) => ('' + m[lhs]).split('-')[0] === rhs,
-  '^=': (m, lhs, rhs) => ('' + m[lhs]).startsWith(rhs),
-  '$=': (m, lhs, rhs) => ('' + m[lhs]).endsWith(rhs),
-  '*=': (m, lhs, rhs) => ('' + m[lhs]).indexOf(rhs) !== -1,
+  '=': (lhs, rhs) => '' + lhs === rhs,
+  '~=': (lhs, rhs) => ('' + lhs).split(' ').includes(rhs),
+  '|=': (lhs, rhs) => ('' + lhs).split('-')[0] === rhs,
+  '^=': (lhs, rhs) => ('' + lhs).startsWith(rhs),
+  '$=': (lhs, rhs) => ('' + lhs).endsWith(rhs),
+  '*=': (lhs, rhs) => ('' + lhs).indexOf(rhs) !== -1,
 };
 
 interface Queryable {
@@ -88,12 +88,49 @@ export default function interpret(
   // Then filter that set using the attribute selector
   if (instruction.attribute) {
     const { lhs, op, rhs } = instruction.attribute;
-    // First filter to objects with the attribute
-    matches = matches.filter((m) => m[lhs] != null);
+    if (instruction.attribute.sigil === '@') {
+      // Component property match
+      // Exit early if no current matches are component instances
+      if (!matches.some((m) => m.type === 'INSTANCE')) {
+        matches = [];
+      } else {
+        const componentPropertyCache: { [key: string]: string | null } = {};
+        matches = matches.filter((m: FigmaApiNode) => {
+          if (!m.componentId) return false;
 
-    // Then filter by the operation, if there is one
-    if (op) {
-      matches = matches.filter((m) => attrOps[op](m, lhs, rhs));
+          let propertyId = componentPropertyCache[m.componentId];
+
+          if (propertyId === undefined) {
+            // There can only be one component per ID
+            const component = jp({
+              path: `$..children[?(@.id=="${m.componentId}")]`,
+              json: doc.node,
+            })[0] as FigmaApiNode;
+            if (!component) return false;
+
+            propertyId =
+              Object.keys(component.componentPropertyDefinitions).find((s) =>
+                s.startsWith(lhs + '#')
+              ) ?? null;
+
+            componentPropertyCache[m.componentId] = propertyId;
+          }
+
+          // Component has no property match
+          if (propertyId === null) return false;
+
+          return attrOps[op]((m.componentProperties[propertyId]?.value ?? '') as string, rhs);
+        });
+      }
+    } else {
+      // Attribute match
+      // First filter to objects with the attribute
+      matches = matches.filter((m) => m[lhs] != null);
+
+      // Then filter by the operation, if there is one
+      if (op) {
+        matches = matches.filter((m) => attrOps[op](m[lhs], rhs));
+      }
     }
   }
 

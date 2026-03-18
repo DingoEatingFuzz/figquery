@@ -105,7 +105,7 @@ test('* matches component instances', () => {
 
   expect(match[0]).toBeObject();
   expect(match[0]?.node.type).toBe('INSTANCE');
-  expect(match.length).toBe(1);
+  expect(match.length).toBe(2);
 
   const instance = FILE_MOCK.document?.children[0]?.children.find(
     (c) => c.name === 'Card' && c.type === 'INSTANCE'
@@ -124,7 +124,7 @@ test('$ matches objects by type', () => {
     doc
   );
 
-  const polygons = traverse(FILE_MOCK, (n) => n.type === 'REGULAR_POLYGON');
+  const polygons = traverse(FILE_MOCK, (n) => n.type === 'REGULAR_POLYGON' && n.visible !== false);
   expect(match.length).toBe(polygons.length);
 });
 
@@ -265,6 +265,32 @@ test('Attribute op: *= matches within', () => {
   expect(slugMatch.map((m) => m.node.name)).toEqual(
     lineFrameMock?.children?.filter((c) => c.name.includes('ine 1'))?.map((m) => m.name) ?? []
   );
+});
+
+test('Attribute op with @ sigil matches component properties, not node properties', () => {
+  const cardMatch = interpret(
+    {
+      sigil: '*',
+      val: 'Card',
+      attribute: { sigil: '@', lhs: 'Title', op: '=', rhs: 'Demons' },
+    },
+    doc,
+    doc
+  );
+
+  expect(FILE_MOCK.document?.children[1]?.children.length).toBeGreaterThan(0);
+  let componentId = Object.entries(FILE_MOCK.components).find(
+    ([_id, def]) => def.name === 'Card'
+  )?.[0];
+  let page1 = FILE_MOCK.document?.children[0];
+  let cardInstances = page1?.children?.filter((c: any) => c.componentId === componentId) ?? [];
+  let demonsMock = cardInstances.find((c: any) =>
+    Object.entries(c.componentProperties).some(
+      ([id, prop]: [string, any]) => id.startsWith('Title#') && prop.value === 'Demons'
+    )
+  );
+
+  expect(cardMatch?.[0]?.node.id).toBe(demonsMock?.id);
 });
 
 // Breadth-first traversal of FILE_MOCK
