@@ -26,7 +26,8 @@ export type FigmaImgMap = {
 };
 
 export type FigmaApiNode = {
-  name?: string;
+  name: string;
+  type: string;
   componentId?: string;
   children: FigmaApiNode[];
   visible: boolean;
